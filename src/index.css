@@ -1,0 +1,54 @@
+.body{
+  padding:0;
+  margin:0
+}
+
+.heading{
+  text-align: center;
+  margin:4vw auto;
+  padding:2vw auto;
+  font-size: 35px;
+  font-weight: 700;
+  /* background-color: antiquewhite; */
+}
+
+
+
+
+
+
+.job-card{
+  border-radius: 10px;
+box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+  padding:2vw 2vw;
+  background-color: rgb(188, 230, 224);
+
+}
+
+
+
+
+#job-card-btn button{
+  padding:0.25rem 0.5rem ;
+  font-size: 0.75rem;
+  margin-right: 1rem;
+
+}
+
+/* .col{
+  border:1px solid green;
+  padding:4vw
+} */
+
+
+
+.map{
+   position: sticky;
+  top: 20%;       
+  height: 60vh; 
+  width:100%;
+  /* background-color: aqua; */
+  margin-top:4vw;
+  border-radius: 10px;
+  overflow: hidden;
+}
