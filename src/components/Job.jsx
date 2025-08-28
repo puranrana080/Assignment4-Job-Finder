@@ -1,18 +1,20 @@
-import React,{useState} from "react";
+import React, { useState } from "react";
 
 const Job = (props) => {
-  const data = props.details
+  const data = props.details;
 
-let [marked,setMarked] =useState({})
+  let [marked, setMarked] = useState({});
 
-
-  const handleMark=(id)=>{
-    setMarked((pre)=>({...pre,id:true}))
-  }
+  const handleMark = (id) => {
+    setMarked((pre) => ({ ...pre, id: true }));
+  };
   return (
     <>
       <div className="job-card mt-2 ">
-        <h2>
+        <h2
+          style={{ cursor: "pointer" }}
+          onClick={() => props.onHeadingClick(data.companyId)}
+        >
           {" "}
           <i className="ri-building-line"></i>
           {data.companyName}
@@ -23,17 +25,27 @@ let [marked,setMarked] =useState({})
             <i className="ri-phone-fill"></i> {data.phoneNumber}
           </p>
         </div>
-        <a className="btn-link text-primary cursor-pointer">{data.email}</a>
+        <a
+          href={`mailto:${data.email}`}
+          className="btn-link text-primary cursor-pointer"
+        >
+          {data.email}
+        </a>
         <p>{data.address}</p>
         <div id="job-card-btn">
-          <button className="btn btn-warning btn-sm rounded-pill">
+          <button className="badge btn btn-warning btn-sm text-dark">
             {data.industry}
           </button>
-          <button className="btn btn-success btn-sm rounded-pill">
+          <button className="badge btn bg-info btn-sm text-dark">
             {data.state}
           </button>
-          <button className={`marker-btn btn btn-${marked.id?"primary":"light"} btn-sm rounded-pill`} onClick={()=>handleMark(data.id)} >
-          {marked.id?"Marked":"Mark"} 
+          <button
+            className={`badge marker-btn btn btn-${
+              marked.id ? "primary" : "outline-light"
+            } btn-sm rounded-pill`}
+            onClick={() => handleMark(data.id)}
+          >
+            {marked.id ? "Marked" : "Mark"}
           </button>
         </div>
       </div>

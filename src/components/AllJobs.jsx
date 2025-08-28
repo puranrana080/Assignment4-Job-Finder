@@ -6,7 +6,11 @@ const AllJobs = (props) => {
   return (
     <>
       {props.companies.map((job) => (
-        <Job key={job.companyId} details={job} />
+        <Job
+          key={job.companyId}
+          details={job}
+          onHeadingClick={props.onHeadingClick}
+        />
       ))}
     </>
   );

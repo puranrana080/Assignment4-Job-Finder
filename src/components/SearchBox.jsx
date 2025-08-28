@@ -8,16 +8,18 @@ const SearchBox = (props) => {
       industry: "",
     },
     onSubmit: (values) => {
-    //   console.log("Form Submitted", values);
-      props.filterHandler(values)
+      props.filterHandler(values);
     },
   });
 
   return (
     <div className="filter-form d-flex justify-content-center p-3 ">
-      <form className="row g-2 bg-light p-5 rounded" onSubmit={formik.handleSubmit}>
+      <form
+        className="row g-2 bg-light p-5 rounded"
+        onSubmit={formik.handleSubmit}
+      >
         <div className="col-auto">
-          <label htmlFor="location" className="col-form-label">
+          <label htmlFor="location" className="col-form-label fw-bold">
             Location
           </label>
         </div>
@@ -31,11 +33,10 @@ const SearchBox = (props) => {
             onChange={formik.handleChange}
             value={formik.values.location}
             placeholder="Enter here..."
-            
           />
         </div>
         <div className="col-auto">
-          <label htmlFor="industry" className="col-form-label">
+          <label htmlFor="industry" className="col-form-label fw-bold">
             Industry
           </label>
         </div>
@@ -48,7 +49,6 @@ const SearchBox = (props) => {
             onChange={formik.handleChange}
             value={formik.values.industry}
             placeholder="Enter here..."
-        
           />
         </div>
         <div className="col-auto">

@@ -74,6 +74,7 @@ const DummyComp = [
 
 const App = () => {
   const [comp, setComp] = useState(companies);
+  const [mapData, setMapData] = useState(comp);
 
   const handleFilter = (values) => {
     const { location, industry } = values;
@@ -87,6 +88,20 @@ const App = () => {
     });
 
     setComp(filtered);
+    setMapData(filtered);
+  };
+  const handleOneCompLocation = (id) => {
+    let company = comp.find((c) => c.companyId === id);
+    const newMapData = [
+      {
+        latitude: company.latitude,
+        longitude: company.longitude,
+        companyName: company.companyName,
+      },
+    ];
+
+    console.log("updated", newMapData);
+    setMapData(newMapData);
   };
 
   return (
@@ -105,11 +120,14 @@ const App = () => {
         <div className="container">
           <div className="row d-flex">
             <div className="col col-12 mt-5 col-md-5 order-2 order-md-1">
-              <AllJobs companies={comp} />
+              <AllJobs
+                companies={comp}
+                onHeadingClick={handleOneCompLocation}
+              />
             </div>
             <div className="map-col col-12 col-md-7 order-1 order-md-2">
               <div className="map bg-warning">
-                <MapView states={comp} />
+                <MapView states={mapData} />
               </div>
             </div>
           </div>
